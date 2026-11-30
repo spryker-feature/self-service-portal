@@ -118,4 +118,19 @@
             </self-service-portal-service-view>
         </pages>
     </self-service-portal-services>
+    <product-offer-gui>
+        <label>Offers</label>
+        <title>Offers</title>
+        <bundle>product-offer-gui</bundle>
+        <pages>
+            <self-service-portal-offer-edit>
+                <label>Edit Offer</label>
+                <title>Edit Offer</title>
+                <bundle>self-service-portal</bundle>
+                <controller>edit-offer</controller>
+                <action>index</action>
+                <visible>0</visible>
+            </self-service-portal-offer-edit>
+        </pages>
+    </product-offer-gui>
 </config>
