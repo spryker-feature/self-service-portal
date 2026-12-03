@@ -745,6 +745,8 @@ class SelfServicePortalDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\SprykerFeature\Zed\SelfServicePortal\Dependency\Plugin\SspAssetManagementExpanderPluginInterface>
      */
     protected function getSspAssetManagementExpanderPlugins(): array
@@ -753,6 +755,8 @@ class SelfServicePortalDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<int, \SprykerFeature\Zed\SelfServicePortal\Dependency\Plugin\DashboardDataExpanderPluginInterface>
      */
     protected function getDashboardDataExpanderPlugins(): array
@@ -761,6 +765,8 @@ class SelfServicePortalDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\StateMachine\Dependency\Plugin\ConditionPluginInterface>
      */
     protected function getStateMachineConditionPlugins(): array
@@ -778,6 +784,8 @@ class SelfServicePortalDependencyProvider extends AbstractBundleDependencyProvid
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Zed\StateMachine\Dependency\Plugin\CommandPluginInterface>
      */
     protected function getStateMachineCommandPlugins(): array

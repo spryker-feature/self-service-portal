@@ -285,6 +285,8 @@ class SelfServicePortalDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return list<\Spryker\Client\SearchExtension\Dependency\Plugin\ResultFormatterPluginInterface>
      */
     protected function getSspAssetSearchResultFormatterPlugins(): array
@@ -293,6 +295,8 @@ class SelfServicePortalDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return list<\Spryker\Client\SearchExtension\Dependency\Plugin\QueryExpanderPluginInterface>
      */
     protected function getSspAssetSearchQueryExpanderPlugins(): array
