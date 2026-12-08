@@ -17,6 +17,15 @@ export default class AssetFinder extends Component {
         this.mapEvents();
     }
 
+    connectedCallback(): void {
+        if (!this.isMounted || !this.controller.signal.aborted) {
+            return;
+        }
+
+        this.controller = new AbortController();
+        this.mapEvents();
+    }
+
     disconnectedCallback() {
         this.controller.abort();
     }
