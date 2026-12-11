@@ -36,7 +36,7 @@ use SprykerFeature\Zed\SelfServicePortal\Communication\Controller\FileAbstractCo
 use SprykerFeature\Zed\SelfServicePortal\SelfServicePortalConfig;
 
 /**
- * @SuppressWarnings(PHPMD.CouplingBetweenObjects)
+ * @SuppressWarnings("PHPMD.CouplingBetweenObjects")
  */
 class ViewFileDetailTable extends AbstractTable
 {

@@ -54,8 +54,8 @@ use Spryker\Zed\Synchronization\Persistence\Propel\Formatter\SynchronizationData
 /**
  * @method \SprykerFeature\Zed\SelfServicePortal\Persistence\SelfServicePortalPersistenceFactory getFactory()
  *
- * @SuppressWarnings(PHPMD.CouplingBetweenObjects)
- * @SuppressWarnings(PHPMD.ExcessiveClassComplexity)
+ * @SuppressWarnings("PHPMD.CouplingBetweenObjects")
+ * @SuppressWarnings("PHPMD.ExcessiveClassComplexity")
  */
 class SelfServicePortalRepository extends AbstractRepository implements SelfServicePortalRepositoryInterface
 {

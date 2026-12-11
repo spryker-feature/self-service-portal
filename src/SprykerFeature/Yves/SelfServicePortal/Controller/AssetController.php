@@ -39,7 +39,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * @method \SprykerFeature\Yves\SelfServicePortal\SelfServicePortalFactory getFactory()
  * @method \SprykerFeature\Yves\SelfServicePortal\SelfServicePortalConfig getConfig()
  *
- * @SuppressWarnings(PHPMD.ExcessiveClassComplexity)
+ * @SuppressWarnings("PHPMD.ExcessiveClassComplexity")
  */
 class AssetController extends AbstractController
 {
