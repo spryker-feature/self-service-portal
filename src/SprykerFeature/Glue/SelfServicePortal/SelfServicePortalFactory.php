@@ -11,6 +11,7 @@ use Spryker\Client\Customer\CustomerClientInterface;
 use Spryker\Client\GlossaryStorage\GlossaryStorageClientInterface;
 use Spryker\Client\Store\StoreClientInterface;
 use Spryker\Glue\Kernel\Backend\AbstractBackendApiFactory;
+use Spryker\Service\UtilSanitizeXss\UtilSanitizeXssServiceInterface;
 use SprykerFeature\Client\SelfServicePortal\SelfServicePortalClientInterface;
 use SprykerFeature\Glue\SelfServicePortal\Processor\BackendApi\Builder\SspAssetsResponseBuilder as BackendSspAssetsResponseBuilder;
 use SprykerFeature\Glue\SelfServicePortal\Processor\BackendApi\Builder\SspAssetsResponseBuilderInterface as BackendSspAssetsResponseBuilderInterface;
@@ -173,7 +174,10 @@ class SelfServicePortalFactory extends AbstractBackendApiFactory
 
     public function createSspAssetsMapper(): BackendSspAssetsMapperInterface
     {
-        return new BackendSspAssetsMapper($this->getSelfServicePortalFacade());
+        return new BackendSspAssetsMapper(
+            $this->getSelfServicePortalFacade(),
+            $this->getUtilSanitizeXssService(),
+        );
     }
 
     public function createSspAssetsResponseBuilder(): BackendSspAssetsResponseBuilderInterface
@@ -194,6 +198,11 @@ class SelfServicePortalFactory extends AbstractBackendApiFactory
     public function getCustomerClient(): CustomerClientInterface
     {
         return $this->getProvidedDependency(SelfServicePortalDependencyProvider::CLIENT_CUSTOMER);
+    }
+
+    public function getUtilSanitizeXssService(): UtilSanitizeXssServiceInterface
+    {
+        return $this->getProvidedDependency(SelfServicePortalDependencyProvider::SERVICE_UTIL_SANITIZE_XSS);
     }
 
     public function createServicesReader(): SspServicesReaderInterface

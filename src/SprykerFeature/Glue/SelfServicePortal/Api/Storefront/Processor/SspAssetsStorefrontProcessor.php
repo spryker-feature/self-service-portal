@@ -17,6 +17,7 @@ use Generated\Shared\Transfer\SspAssetCollectionRequestTransfer;
 use Generated\Shared\Transfer\SspAssetTransfer;
 use Spryker\ApiPlatform\State\Processor\AbstractStorefrontProcessor;
 use Spryker\Service\Serializer\SerializerServiceInterface;
+use Spryker\Service\UtilSanitizeXss\UtilSanitizeXssServiceInterface;
 use SprykerFeature\Glue\SelfServicePortal\Api\Storefront\Exception\SspAssetsExceptionFactory;
 use SprykerFeature\Glue\SelfServicePortal\Api\Storefront\Writer\SspAssetsStorefrontWriterInterface;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
@@ -27,6 +28,7 @@ class SspAssetsStorefrontProcessor extends AbstractStorefrontProcessor
         protected SspAssetsStorefrontWriterInterface $writer,
         protected SspAssetsExceptionFactory $exceptionFactory,
         protected SerializerServiceInterface $serializer,
+        protected UtilSanitizeXssServiceInterface $utilSanitizeXssService,
     ) {
     }
 
@@ -73,9 +75,9 @@ class SspAssetsStorefrontProcessor extends AbstractStorefrontProcessor
             ->setIdCompanyBusinessUnit($companyUserTransfer->getFkCompanyBusinessUnit());
 
         $sspAssetTransfer = (new SspAssetTransfer())
-            ->setName($data->name)
-            ->setSerialNumber($data->serialNumber)
-            ->setNote($data->note)
+            ->setName($this->sanitizeText($data->name))
+            ->setSerialNumber($this->sanitizeText($data->serialNumber))
+            ->setNote($this->sanitizeText($data->note))
             ->setExternalImageUrl($data->externalImageUrl)
             ->setCompanyBusinessUnit($companyBusinessUnitTransfer);
 
@@ -91,5 +93,14 @@ class SspAssetsStorefrontProcessor extends AbstractStorefrontProcessor
                     ->setFkCompany($companyUserTransfer->getFkCompany())
                     ->setFkCompanyBusinessUnit($companyUserTransfer->getFkCompanyBusinessUnit()),
             );
+    }
+
+    protected function sanitizeText(?string $text): ?string
+    {
+        if ($text === null) {
+            return null;
+        }
+
+        return $this->utilSanitizeXssService->sanitizeXss($text);
     }
 }

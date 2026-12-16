@@ -39,12 +39,21 @@
 
         <div class="col col--with-gutter col--sm-12 col--lg-6">
             {% block information %}
+                {% set infoColumnClassName = config.name ~ '__info-col' %}
                 <div class="grid grid--stretch {{ config.name }}__info">
                     {% for info in data.information %}
-                        <div class="col col--sm-12 col--md-5 {{ config.name }}__info-col">
+                        <div class="col col--sm-12 col--md-5 {{ infoColumnClassName }}">
                             <strong>{{ info.title | trans }}</strong>
                         </div>
-                        <div class="col col--sm-12 col--md-7 {{ config.name }}__info-col">{{ info.value | default('---') | raw }}</div>
+                        <div class="col col--sm-12 col--md-7 {{ infoColumnClassName }}" {{ qa('ssp-asset-information-value') }}>
+                            {%- block informationValue -%}
+                                {%- if info.block | default -%}
+                                    {{- info.block | raw -}}
+                                {%- else -%}
+                                    {{- info.value | default('---') -}}
+                                {%- endif -%}
+                            {%- endblock -%}
+                        </div>
                     {% endfor %}
                 </div>
             {% endblock %}

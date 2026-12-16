@@ -19,12 +19,15 @@ use Generated\Shared\Transfer\SspAssetCriteriaTransfer;
 use Generated\Shared\Transfer\SspAssetIncludeTransfer;
 use Generated\Shared\Transfer\SspAssetsBackendApiAttributesTransfer;
 use Generated\Shared\Transfer\SspAssetTransfer;
+use Spryker\Service\UtilSanitizeXss\UtilSanitizeXssServiceInterface;
 use SprykerFeature\Zed\SelfServicePortal\Business\SelfServicePortalFacadeInterface;
 
 class SspAssetsMapper implements SspAssetsMapperInterface
 {
-    public function __construct(protected SelfServicePortalFacadeInterface $selfServicePortalFacade)
-    {
+    public function __construct(
+        protected SelfServicePortalFacadeInterface $selfServicePortalFacade,
+        protected UtilSanitizeXssServiceInterface $utilSanitizeXssService,
+    ) {
     }
 
     public function mapGlueRequestToSspAssetCriteriaTransfer(GlueRequestTransfer $glueRequestTransfer): SspAssetCriteriaTransfer
@@ -62,6 +65,8 @@ class SspAssetsMapper implements SspAssetsMapperInterface
                 (new SspAssetBusinessUnitAssignmentTransfer())->setCompanyBusinessUnit($sspAssetOwnerCompanyBusinessUnitTransfer),
             );
 
+        $sspAssetTransfer = $this->sanitizeSspAssetTextFields($sspAssetTransfer);
+
         return (new SspAssetCollectionRequestTransfer())->addSspAsset($sspAssetTransfer);
     }
 
@@ -81,6 +86,8 @@ class SspAssetsMapper implements SspAssetsMapperInterface
             ->setSerialNumber($sspAssetsBackendApiAttributesTransfer->getSerialNumber())
             ->setNote($sspAssetsBackendApiAttributesTransfer->getNote())
             ->setExternalImageUrl($sspAssetsBackendApiAttributesTransfer->getExternalImageUrl());
+
+        $sspAssetTransfer = $this->sanitizeSspAssetTextFields($sspAssetTransfer);
 
         return (new SspAssetCollectionRequestTransfer())->addSspAsset($sspAssetTransfer);
     }
@@ -145,5 +152,22 @@ class SspAssetsMapper implements SspAssetsMapperInterface
         }
 
         return $sspAssetCollectionTransfer->getSspAssets()->getIterator()->current();
+    }
+
+    protected function sanitizeSspAssetTextFields(SspAssetTransfer $sspAssetTransfer): SspAssetTransfer
+    {
+        return $sspAssetTransfer
+            ->setName($this->sanitizeText($sspAssetTransfer->getName()))
+            ->setSerialNumber($this->sanitizeText($sspAssetTransfer->getSerialNumber()))
+            ->setNote($this->sanitizeText($sspAssetTransfer->getNote()));
+    }
+
+    protected function sanitizeText(?string $text): ?string
+    {
+        if ($text === null) {
+            return null;
+        }
+
+        return $this->utilSanitizeXssService->sanitizeXss($text);
     }
 }

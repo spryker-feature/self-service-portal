@@ -104,9 +104,15 @@
     {% if data.assetData %}
         <ul class="spacing-top--big">
             {% for asset in data.assetData %}
-                <li>
+                <li {{ qa('ssp-asset-form-information-item') }}>
                     <div><strong>{{ asset.title | trans  ~ ': ' }}</strong></div>
-                    {{ asset.value | raw }}
+                    {% block assetValue %}
+                        {% if asset.block | default %}
+                            {{ asset.block | raw }}
+                        {% else %}
+                            {{ asset.value }}
+                        {% endif %}
+                    {% endblock %}
                 </li>
             {% endfor %}
         </ul>

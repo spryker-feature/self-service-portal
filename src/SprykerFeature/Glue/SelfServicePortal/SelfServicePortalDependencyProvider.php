@@ -25,6 +25,8 @@ class SelfServicePortalDependencyProvider extends AbstractBundleDependencyProvid
 
     public const string CLIENT_CUSTOMER = 'CLIENT_CUSTOMER';
 
+    public const string SERVICE_UTIL_SANITIZE_XSS = 'SERVICE_UTIL_SANITIZE_XSS';
+
     public function provideBackendDependencies(Container $container): Container
     {
         $container = parent::provideBackendDependencies($container);
@@ -33,6 +35,7 @@ class SelfServicePortalDependencyProvider extends AbstractBundleDependencyProvid
         $container = $this->addStoreClient($container);
         $container = $this->addSelfServicePortalFacade($container);
         $container = $this->addCustomerClient($container);
+        $container = $this->addUtilSanitizeXssService($container);
 
         return $container;
     }
@@ -77,6 +80,15 @@ class SelfServicePortalDependencyProvider extends AbstractBundleDependencyProvid
     {
         $container->set(static::CLIENT_CUSTOMER, function (Container $container) {
             return $container->getLocator()->customer()->client();
+        });
+
+        return $container;
+    }
+
+    protected function addUtilSanitizeXssService(Container $container): Container
+    {
+        $container->set(static::SERVICE_UTIL_SANITIZE_XSS, function (Container $container) {
+            return $container->getLocator()->utilSanitizeXss()->service();
         });
 
         return $container;
